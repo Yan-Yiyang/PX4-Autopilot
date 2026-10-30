@@ -202,7 +202,7 @@ private:
 	bool _landed{false};
 	float _can_run_factor{0.f};
 	float _load_factor_from_bank_angle{1.f};
-	SlewRate<float> _airspeed_slew_rate_controller;
+	SlewRate<float> _airspeed_slew_rate_controller{NAN}; ///< NAN while TECS is not running -- see adapt_airspeed_setpoint
 
 	perf_counter_t _loop_perf; // loop performance counter
 
