@@ -664,6 +664,11 @@ private:
 	void reset_landing_state();
 
 	/**
+	 * @return FW_THR_MAX while the TECS height-rate reference ramps up after launch detection (once flying), NAN otherwise
+	 */
+	float getLaunchThrottleMin() const;
+
+	/**
 	 * @brief Decides which control mode to execute.
 	 *
 	 * May also change the position setpoint type depending on the desired behavior.
@@ -895,7 +900,8 @@ private:
 		(ParamFloat<px4::params::FW_AIRSPD_MAX>) _param_fw_airspd_max,
 		(ParamFloat<px4::params::FW_AIRSPD_MIN>) _param_fw_airspd_min,
 		(ParamFloat<px4::params::FW_AIRSPD_TRIM>) _param_fw_airspd_trim,
-		(ParamFloat<px4::params::FW_T_CLMB_MAX>) _param_fw_t_clmb_max
+		(ParamFloat<px4::params::FW_T_CLMB_MAX>) _param_fw_t_clmb_max,
+		(ParamFloat<px4::params::FW_T_VERT_ACC>) _param_fw_t_vert_acc
 	)
 };
 
