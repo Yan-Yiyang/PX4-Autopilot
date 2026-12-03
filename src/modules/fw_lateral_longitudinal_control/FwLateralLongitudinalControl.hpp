@@ -175,6 +175,7 @@ private:
 
 	hrt_abstime _last_time_loop_ran{};
 	uint8_t _z_reset_counter{UINT8_C(0)};
+	float _reference_altitude_prev{0.f}; ///< [m AMSL] altitude of the local frame origin in the previous cycle
 	uint64_t _time_airspeed_last_valid{UINT64_C(0)};
 	float _air_density{atmosphere::kAirDensitySeaLevelStandardAtmos};
 	// Smooths changes in the altitude tracking error time constant value
@@ -182,6 +183,7 @@ private:
 	struct longitudinal_control_state {
 		float pitch_rad{0.f};
 		float altitude_msl{0.f};
+		float reference_altitude{0.f}; ///< [m AMSL] altitude of the local frame origin, 0 if it has none
 		float airspeed_eas{0.f};
 		float eas2tas{1.f};
 		float height_rate{0.f};
