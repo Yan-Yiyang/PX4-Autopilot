@@ -20,7 +20,7 @@
 - **`#28877` / `#30183`（`226db56fe4`）**：修复 `gz_bridge` Gazebo 磁力计坐标系与单位（`release/1.18` 领先 `v1.18.0`）。**注意**：使用该基线进行 Gazebo 仿真时，不得再加载旧版磁力计兼容插件 `airdrop::MagnetometerCompat`，避免二次补偿。
 - 其他已包含回移：`#26537`（RTL 初始油门）、`#29586`（Cube Orange+ USB 拔出 Hardfault 与共享 `dataman_request`）、`#29641`（Mission 解锁跳过 Home 高度 / Gripper 初始化 / EKF2 侧滑方差 / 手动 origin）、`#29645`（UDP 重连端口恢复）、`#29529`（InvenSense 20-bit IMU FIFO 缩放）、`#27606`（`mavlink start` 信号量重复初始化）、`#28743`（固定翼 Offboard 位置设定点）、`#27013`（多 EKF 切换高度尖峰）、`#28332`（`cuav/fmu-v6x` 固定翼模块配置）、`#29975`（Navigator Return）、`#29913`（GNSS Home 校验）。
 
-## 2. 已合入补丁清单（共 14 个提交 / 12 个 PR）
+## 2. 已合入补丁清单（共 15 个提交 / 13 个 PR）
 
 所有补丁均通过 `git cherry-pick -x` 从 `upstream/main` 移植，保留原始 `(cherry picked from commit <sha>)` 追溯行。当未来上游 `release/1.18`（如 `v1.18.1`）或 `v1.19.0` 已包含等价提交时，对应条目自动淘汰。
 
@@ -38,8 +38,9 @@
 | 10 | `#29952` | `d090301e4804` | `201af45a12` | `src/modules/fw_mode_manager/FixedWingModeManager.cpp` | 无冲突 | 降落拉平翼尖防触地保护改用 `terrain_alt` |
 | 11 | `#30080` | `c6c766115758` | `1d5ba9f027` | `src/modules/mavlink/mavlink_receiver.cpp` | 无冲突 | 心跳更新 `telemetry_status` 补充 `_tstatus_mutex` 加锁 |
 | 12 | `#30103` | `3b9c99fff407` | `7e7829e646` | `src/modules/fw_mode_manager/FixedWingModeManager.{cpp,hpp}` | 最小适配 | 发射爬升率斜坡期间保持全油门 |
-| 13 | `#29078` | `f41ad4397e40` | `e2b3660259` | `src/modules/ekf2/{EKF/{ekf.h,ekf_helper.cpp,position_fusion.cpp},test/test_EKF_height_fusion.cpp}`、`src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.{cpp,hpp}`、`src/modules/vtol_att_control/vtol_type.{cpp,h}` | 最小适配 | EKF2 首次获取 origin 高度时修正高度重置上报，并同步 TECS/VTOL 参考高度 |
+| 13 | `#29078` | `f41ad4397e40` | `e2b3660259` | `src/modules/ekf2/{EKF/{ekf.h,ekf_helper.cpp,position_fusion.cpp},test/test_EKF_height_fusion.cpp}`、`src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.{cpp,hpp}`、`src/modules/vtol_att_control/vtol_type.{cpp,h}` | 最小适配 | EKF2 首次获取 origin 高度时修正高度重置上报，并同步 TECS/VTOL 参考高度（依赖 `#29052`） |
 | 14 | `#29883` | `96e2f636609b` | `72f8fc9afa` | `src/modules/uxrce_dds_client/dds_topics.h.em` | 最小适配 | 重置时仅退订自身持有的 uORB 句柄，避免误释放共享 fd 表句柄 |
+| 15 | `#29052` | `9dd448d7af27` | `d7717053ab` | `src/modules/ekf2/{EKF/ekf_helper.cpp,test/test_EKF_height_fusion.cpp}` | 无冲突 | 修正 origin 高度变化时 `delta_z` 符号，并停止上报无关地形重置（`#29078` 前置依赖；未来重放时应排在 `#29078` 之前） |
 
 ### 冲突最小适配说明
 
